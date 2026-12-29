@@ -764,6 +764,127 @@
   margin: 0;
 }
 
+.qr-section {
+  background: var(--paper);
+  padding-bottom: 94px;
+  padding-top: 92px;
+}
+
+.qr-intro {
+  margin-bottom: 42px;
+  max-width: 690px;
+}
+
+.qr-intro h2 {
+  color: var(--ink);
+  font-size: clamp(43px, 5vw, 65px);
+  letter-spacing: -2.4px;
+  line-height: 1;
+  margin: 0;
+}
+
+.qr-intro h2 em {
+  color: var(--red);
+}
+
+.qr-intro > p:last-child {
+  color: var(--muted);
+  line-height: 1.7;
+  margin: 22px 0 0;
+  max-width: 590px;
+}
+
+.qr-generator {
+  align-items: stretch;
+  border: 1px solid #c8c4ba;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.75fr);
+}
+
+.qr-form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(28px, 5vw, 60px);
+}
+
+.qr-form label {
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+.qr-form input {
+  border: 1px solid #a9a59c;
+  font: inherit;
+  font-size: 14px;
+  margin-bottom: 17px;
+  padding: 14px;
+  width: 100%;
+}
+
+.qr-form input:focus {
+  border-color: var(--red);
+  outline: 2px solid rgba(189, 63, 48, 0.18);
+}
+
+.qr-form .button {
+  align-self: flex-start;
+}
+
+.qr-error {
+  color: var(--red);
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 14px 0 0;
+}
+
+.qr-preview {
+  align-items: center;
+  background: #ece9df;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 360px;
+  padding: 30px;
+  text-align: center;
+}
+
+.qr-preview canvas {
+  height: 220px;
+  width: 220px;
+}
+
+.qr-preview p {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 14px 0;
+  max-width: 280px;
+  overflow-wrap: anywhere;
+}
+
+.qr-placeholder {
+  border: 1px dashed #a8a49b;
+  color: var(--muted);
+  padding: 40px 20px;
+  width: 100%;
+}
+
+@media (max-width: 760px) {
+  .qr-generator {
+    grid-template-columns: 1fr;
+  }
+
+  .qr-form {
+    padding: 28px 22px;
+  }
+
+  .qr-preview {
+    min-height: 300px;
+    padding: 24px 20px;
+  }
+}
+
 .request-section {
   display: grid;
   gap: clamp(50px, 9vw, 130px);

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { QRCodeCanvas } from 'qrcode.react'
 import './App.css'
 
 const colors = [
@@ -82,6 +83,9 @@ function App() {
   const [notes, setNotes] = useState('')
   const [draft, setDraft] = useState('')
   const [status, setStatus] = useState('')
+  const [qrInput, setQrInput] = useState('')
+  const [qrUrl, setQrUrl] = useState('')
+  const [qrError, setQrError] = useState('')
 
   const currentProduct = products.find((product) => product.id === selectedProduct) ?? {
     id: 'custom',
@@ -128,6 +132,43 @@ function App() {
     }
   }
 
+  function handleQrSubmit(event) {
+      event.preventDefault()
+      const value = qrInput.trim()
+      const normalized = /^https?:\/\//i.test(value) ? value : `https://${value}`
+
+      try {
+        const url = new URL(normalized)
+        if (!['http:', 'https:'].includes(url.protocol)) {
+          throw new Error('Unsupported protocol')
+        }
+        setQrUrl(url.toString())
+        setQrError('')
+      } catch {
+        setQrError('Bitte eine gültige URL eingeben, zum Beispiel https://la-n19.github.io')
+      }
+  }
+
+  function downloadQr() {
+      const canvas = document.getElementById('qr-code-canvas')
+      if (!(canvas instanceof HTMLCanvasElement)) {
+        setQrError('QR-Code ist noch nicht bereit.')
+        return
+      }
+
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          setQrError('QR-Code konnte nicht als Bild erstellt werden.')
+          return
+        }
+        const link = document.createElement('a')
+        link.href = URL.createObjectURL(blob)
+        link.download = 'la-n19-qr-code.png'
+        link.click()
+        URL.revokeObjectURL(link.href)
+      }, 'image/png')
+  }
+
   return (
     <>
       <header className="site-header">
@@ -141,6 +182,7 @@ function App() {
         <nav className="main-nav" aria-label="Hauptnavigation">
           <a href="#produkte">Produkte</a>
           <a href="#ablauf">So geht's</a>
+          <a href="#qr-generator">QR-Code</a>
           <a href="#anfrage">Auftragsdruck</a>
         </nav>
         <a className="header-cta" href="#anfrage">
@@ -233,6 +275,52 @@ function App() {
               <li><span>02</span><div><h3>Wir klaeren Details</h3><p>Du bekommst eine Rueckmeldung zu Machbarkeit, Preis und Zeit.</p></div></li>
               <li><span>03</span><div><h3>Nach Freigabe geht's los</h3><p>Bei Text oder Logo bestaetigst du den Entwurf vor dem Druck.</p></div></li>
             </ol>
+          </div>
+        </section>
+
+        <section className="qr-section section-wrap" id="qr-generator">
+          <div className="qr-intro">
+            <p className="eyebrow eyebrow--dark">URL ZUM QR-CODE</p>
+            <h2>Link eintippen.<br /><em>Code bekommen.</em></h2>
+            <p>Gib eine Website-Adresse ein. Der QR-Code wird direkt in deinem Browser erzeugt und kann als PNG heruntergeladen werden.</p>
+          </div>
+          <div className="qr-generator">
+            <form className="qr-form" onSubmit={handleQrSubmit}>
+              <label htmlFor="qr-url">Website-Adresse</label>
+              <input
+                id="qr-url"
+                inputMode="url"
+                onChange={(event) => {
+                  setQrInput(event.target.value)
+                  setQrError('')
+                }}
+                placeholder="https://la-n19.github.io"
+                required
+                type="text"
+                value={qrInput}
+              />
+              <button className="button button--dark" type="submit">QR-Code erzeugen <span aria-hidden="true">↗</span></button>
+              {qrError && <p className="qr-error" role="alert">{qrError}</p>}
+            </form>
+            <div className="qr-preview" aria-live="polite">
+              {qrUrl ? (
+                <>
+                  <QRCodeCanvas
+                    bgColor="#ffffff"
+                    fgColor="#202320"
+                    id="qr-code-canvas"
+                    level="H"
+                    marginSize={2}
+                    size={220}
+                    value={qrUrl}
+                  />
+                  <p>{qrUrl}</p>
+                  <button className="copy-button" onClick={downloadQr} type="button">PNG herunterladen <span aria-hidden="true">↓</span></button>
+                </>
+              ) : (
+                <div className="qr-placeholder">Dein QR-Code erscheint hier.</div>
+              )}
+            </div>
           </div>
         </section>
 
