@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { QRCodeCanvas } from 'qrcode.react'
 import './App.css'
+import ModelConfigurator from './configurator/ModelConfigurator.jsx'
 
 const colors = [
   { name: 'Koralle', value: '#f05b45' },
@@ -181,6 +182,7 @@ function App() {
         </a>
         <nav className="main-nav" aria-label="Hauptnavigation">
           <a href="#produkte">Produkte</a>
+          <a href="#modellkonfigurator">Konfigurator</a>
           <a href="#ablauf">So geht's</a>
           <a href="#qr-generator">QR-Code</a>
           <a href="#anfrage">Auftragsdruck</a>
@@ -262,6 +264,8 @@ function App() {
           </div>
           <div className="product-footnote"><span className="footnote-mark">i</span> Farbwirkung kann je nach Bildschirm abweichen. PLA ist nicht fuer jede Umgebung oder Anwendung geeignet.</div>
         </section>
+
+        <ModelConfigurator />
 
         <section className="process-section" id="ablauf">
           <div className="process-inner">
